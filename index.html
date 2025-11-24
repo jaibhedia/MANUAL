@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Technology Lab Manual</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-cube"></i> Blockchain Lab</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#home" class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <div class="nav-section">Experiments</div>
+            <a href="#exp2" class="nav-item" data-page="exp2">
+                <span class="exp-number">02</span> Simple Blockchain
+            </a>
+            <a href="#exp3" class="nav-item" data-page="exp3">
+                <span class="exp-number">03</span> Smart Contracts
+            </a>
+            <a href="#exp5" class="nav-item" data-page="exp5">
+                <span class="exp-number">05</span> Cryptocurrency
+            </a>
+            <a href="#exp6" class="nav-item" data-page="exp6">
+                <span class="exp-number">06</span> Fabric Chaincode
+            </a>
+            <a href="#exp10" class="nav-item" data-page="exp10">
+                <span class="exp-number">10</span> Merkle Trees
+            </a>
+            <a href="#exp12" class="nav-item" data-page="exp12">
+                <span class="exp-number">12</span> Fabric Network
+            </a>
+            <div class="nav-section">More</div>
+            <a href="#resources" class="nav-item" data-page="resources">
+                <i class="fas fa-book"></i> Resources
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Home Page -->
+        <div class="page active" id="home">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h1>Blockchain Technology Lab Manual</h1>
+                    <p class="hero-subtitle">Interactive Tutorials for ITCC Practical Course</p>
+                    <p class="hero-description">
+                        Master blockchain fundamentals through hands-on experiments covering simple blockchains, 
+                        smart contracts, cryptocurrency implementation, Hyperledger Fabric, and Merkle trees.
+                    </p>
+                    <button class="btn btn-primary" onclick="scrollToExperiments()">
+                        <i class="fas fa-rocket"></i> Start Learning
+                    </button>
+                </div>
+            </section>
+
+            <section class="experiments-overview" id="experimentsSection">
+                <h2>Available Experiments</h2>
+                <div class="experiments-grid">
+                    <div class="experiment-card" data-exp="exp2">
+                        <div class="experiment-header">
+                            <span class="experiment-number">02</span>
+                            <span class="difficulty beginner">Beginner</span>
+                        </div>
+                        <h3>Simple Blockchain</h3>
+                        <p>Implement a basic blockchain with mining and validation using Python</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> 45 mins</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigateToPage('exp2')">
+                            Start Tutorial <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="experiment-card" data-exp="exp3">
+                        <div class="experiment-header">
+                            <span class="experiment-number">03</span>
+                            <span class="difficulty intermediate">Intermediate</span>
+                        </div>
+                        <h3>Smart Contracts</h3>
+                        <p>Deploy and test smart contracts using Solidity and Web3.py</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> 60 mins</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigateToPage('exp3')">
+                            Start Tutorial <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="experiment-card" data-exp="exp5">
+                        <div class="experiment-header">
+                            <span class="experiment-number">05</span>
+                            <span class="difficulty advanced">Advanced</span>
+                        </div>
+                        <h3>Cryptocurrency</h3>
+                        <p>Build a complete cryptocurrency system with wallets and transactions</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> 90 mins</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigateToPage('exp5')">
+                            Start Tutorial <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="experiment-card" data-exp="exp6">
+                        <div class="experiment-header">
+                            <span class="experiment-number">06</span>
+                            <span class="difficulty advanced">Advanced</span>
+                        </div>
+                        <h3>Fabric Chaincode</h3>
+                        <p>Write and deploy chaincode on Hyperledger Fabric network</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> 75 mins</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigateToPage('exp6')">
+                            Start Tutorial <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="experiment-card" data-exp="exp10">
+                        <div class="experiment-header">
+                            <span class="experiment-number">10</span>
+                            <span class="difficulty intermediate">Intermediate</span>
+                        </div>
+                        <h3>Merkle Trees</h3>
+                        <p>Implement efficient transaction verification using Merkle Trees</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> 60 mins</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigateToPage('exp10')">
+                            Start Tutorial <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="experiment-card" data-exp="exp12">
+                        <div class="experiment-header">
+                            <span class="experiment-number">12</span>
+                            <span class="difficulty advanced">Advanced</span>
+                        </div>
+                        <h3>Fabric Network Setup</h3>
+                        <p>Setup multi-organization Hyperledger Fabric network</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> 120 mins</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigateToPage('exp12')">
+                            Start Tutorial <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Experiment Pages (Generated by JavaScript) -->
+        <div class="page" id="exp2"></div>
+        <div class="page" id="exp3"></div>
+        <div class="page" id="exp5"></div>
+        <div class="page" id="exp6"></div>
+        <div class="page" id="exp10"></div>
+        <div class="page" id="exp12"></div>
+
+        <!-- Resources Page -->
+        <div class="page" id="resources">
+            <div class="page-header">
+                <h1><i class="fas fa-book"></i> Resources &amp; Documentation</h1>
+            </div>
+            <div class="resources-content">
+                <div class="resource-card">
+                    <i class="fas fa-cube"></i>
+                    <h3>Hyperledger Fabric Documentation</h3>
+                    <p>Official documentation for Hyperledger Fabric enterprise blockchain framework</p>
+                    <a href="https://hyperledger-fabric.readthedocs.io" target="_blank" class="btn btn-secondary">
+                        Visit Documentation <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-file-code"></i>
+                    <h3>Solidity Documentation</h3>
+                    <p>Learn Solidity programming language for Ethereum smart contracts</p>
+                    <a href="https://docs.soliditylang.org" target="_blank" class="btn btn-secondary">
+                        Visit Documentation <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                <div class="resource-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Web3.py Documentation</h3>
+                    <p>Python library for interacting with Ethereum blockchain</p>
+                    <a href="https://web3py.readthedocs.io" target="_blank" class="btn btn-secondary">
+                        Visit Documentation <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Python Cryptography</h3>
+                    <p>Cryptographic recipes and primitives for Python developers</p>
+                    <a href="https://cryptography.io" target="_blank" class="btn btn-secondary">
+                        Visit Documentation <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-solidity.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

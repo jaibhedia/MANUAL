@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Development Lab - Complete Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(30, 30, 50, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 1rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .sidebar h1 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .sidebar p {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .lab-list {
+            list-style: none;
+        }
+
+        .lab-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .lab-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .lab-link:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-left-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .lab-link.active {
+            background: rgba(102, 126, 234, 0.3);
+            border-left-color: #667eea;
+        }
+
+        .lab-link.completed {
+            border-left-color: #10b981;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .lab-section {
+            background: rgba(30, 30, 50, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .lab-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lab-header {
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .lab-header h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lab-header p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .completion-checkbox {
+            float: right;
+            margin-top: 0.5rem;
+        }
+
+        .completion-checkbox input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .completion-checkbox label {
+            margin-left: 0.5rem;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .step {
+            margin-bottom: 2rem;
+        }
+
+        .step h3 {
+            color: #a78bfa;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .step h4 {
+            color: #c4b5fd;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.1rem;
+        }
+
+        .code-block {
+            position: relative;
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .code-block pre {
+            margin: 0;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        .command-line {
+            background: #0f172a;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .file-structure {
+            background: #1a1a2e;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h1>🔗 Blockchain Lab</h1>
+            <p>Complete hands-on manual</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+
+            <ul class="lab-list">
+                <li class="lab-item"><a href="#lab1" class="lab-link" data-lab="1">Lab 1: OpenSSL Keys</a></li>
+                <li class="lab-item"><a href="#lab2" class="lab-link" data-lab="2">Lab 2: Python Blockchain</a></li>
+                <li class="lab-item"><a href="#lab3" class="lab-link" data-lab="3">Lab 3: Remix IDE Contract</a></li>
+                <li class="lab-item"><a href="#lab4" class="lab-link" data-lab="4">Lab 4: Test Network Deploy</a></li>
+                <li class="lab-item"><a href="#lab5" class="lab-link" data-lab="5">Lab 5: MetaMask Setup</a></li>
+                <li class="lab-item"><a href="#lab6" class="lab-link" data-lab="6">Lab 6: Cryptocurrency System</a></li>
+                <li class="lab-item"><a href="#lab7" class="lab-link" data-lab="7">Lab 7: Hyperledger Chaincode</a></li>
+                <li class="lab-item"><a href="#lab8" class="lab-link" data-lab="8">Lab 8: Balance Transfer</a></li>
+                <li class="lab-item"><a href="#lab9" class="lab-link" data-lab="9">Lab 9: ERC20 Tokens</a></li>
+                <li class="lab-item"><a href="#lab10" class="lab-link" data-lab="10">Lab 10: Merkle Trees</a></li>
+                <li class="lab-item"><a href="#lab11" class="lab-link" data-lab="11">Lab 11: Multi-Account Transfers</a></li>
+                <li class="lab-item"><a href="#lab12" class="lab-link" data-lab="12">Lab 12: Fabric Network Setup</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
